@@ -47,5 +47,11 @@ public class LayananOutdoor extends LayananFoto implements DapatDireservasi {
     public void prosesReservasi(String tanggal) {
         System.out.println("-> [RESERVASI OUTDOOR] Lokasi outdoor & tim dipesan untuk tanggal: " + tanggal);
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Outdoor Session] %s | Harga: Rp %.0f | Durasi: %d Jam | Transpor: Rp %.0f",
+                getNamaPaket(), getHarga(), getDurasiJam(), this.biayaTransportasi);
+    }
 
 }

@@ -49,4 +49,10 @@ public class LayananStudio extends LayananFoto implements DapatDireservasi, Dapa
     public void beriRating(int bintang) {
         System.out.println("-> [RATING STUDIO] Layanan studio mendapat rating " + bintang + "/5 Bintang.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Studio Indoor] %s | Harga: Rp %.0f | Durasi: %d Jam | Backdrop: %s",
+                getNamaPaket(), getHarga(), getDurasiJam(), this.namaBackdrop);
+    } 
 }

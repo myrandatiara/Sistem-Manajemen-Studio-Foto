@@ -44,4 +44,10 @@ public class LayananDokumentasi extends LayananFoto implements DapatDinilai {
     public void beriRating(int bintang) {
         System.out.println("-> [RATING DOKUMENTASI] Layanan dokumentasi mendapat rating " + bintang + "/5 Bintang.");
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Dokumentasi] %s | Harga: Rp %.0f | Durasi: %d Jam | Kamera: %d Unit",
+                getNamaPaket(), getHarga(), getDurasiJam(), this.jumlahKamera);
+    }
 }

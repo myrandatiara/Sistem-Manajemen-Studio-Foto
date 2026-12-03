@@ -82,4 +82,9 @@ public abstract class LayananFoto implements Serializable {
         System.out.println("-> Ketentuan Umum: Pembatalan H-1 dikenakan denda 50%.");
     }
     public abstract void hitungBiayaLayanan();
+    
+    public String getInfoTeks() {
+        return String.format("Paket: %s | Harga: Rp %,.0f | Durasi: %d Jam",
+                this.namaPaket, this.harga, this.durasiJam);
+    }
 }
