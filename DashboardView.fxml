@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="660.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.sistemmanajemenstudiofoto.DashboardController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #1f3a5f;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
+         </padding>
+         <children>
+            <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="STUDIO FOTO KREATIF - DASHBOARD (FXML)" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblPetugasAktif" style="-fx-text-fill: #e2e8f0; -fx-font-size: 13px;" text="Petugas: admin" />
+            <Button fx:id="btnLogout" onAction="#handleLogout" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;" text="Logout" />
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefWidth="220.0" spacing="10.0" style="-fx-background-color: #e9eef5; -fx-border-color: #cbd5e1; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f; -fx-font-size: 13px;" text="PANEL KONTROL" />
+            <Label fx:id="lblStatistik" style="-fx-font-size: 12px; -fx-text-fill: #334155;" text="Statistik Studio" wrapText="true" />
+            <Separator />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleSimpanData" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan Data (.dat)" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleRefresh" text="Muat Ulang Data" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleLihatLog" text="Lihat Log Transaksi" />
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleUbahNamaStudio" text="Ubah Nama Studio" />
+            <Separator />
+            <Label style="-fx-font-size: 11px; -fx-text-fill: #475569;" text="Shortcut:&#10;- Ctrl+S : Simpan cepat&#10;- Klik item ListView untuk detail&#10;- Klik ganda ListView untuk struk" wrapText="true" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab text="Manajemen Paket Layanan">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;" text="Form Tambah Paket Layanan (Validasi Berlapis)" />
+                        <GridPane hgap="10.0" vgap="7.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="NEVER" minWidth="135.0" prefWidth="145.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" prefWidth="250.0" />
+                            <ColumnConstraints hgrow="NEVER" minWidth="120.0" prefWidth="130.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" prefWidth="220.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="28.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="28.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="28.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="28.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="48.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Jenis Layanan:" />
+                              <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="3">
+                                 <children>
+                                    <RadioButton fx:id="rbStudio" mnemonicParsing="false" onAction="#handleUbahJenisLayanan" selected="true" text="Studio">
+                                       <toggleGroup>
+                                          <ToggleGroup fx:id="tgJenisLayanan" />
+                                       </toggleGroup>
+                                    </RadioButton>
+                                    <RadioButton fx:id="rbOutdoor" mnemonicParsing="false" onAction="#handleUbahJenisLayanan" text="Outdoor" toggleGroup="$tgJenisLayanan" />
+                                    <RadioButton fx:id="rbDokumentasi" mnemonicParsing="false" onAction="#handleUbahJenisLayanan" text="Dokumentasi" toggleGroup="$tgJenisLayanan" />
+                                 </children>
+                              </HBox>
+                              <Label text="Nama Paket:" GridPane.rowIndex="1" />
+                              <TextField fx:id="tfNamaPaket" promptText="Contoh: Wisuda Ceria" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Kategori Paket:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <ComboBox fx:id="cbKategori" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                              <Label text="Harga Paket (Rp):" GridPane.rowIndex="2" />
+                              <TextField fx:id="tfHarga" promptText="Min 50000" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Durasi (Jam):" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                              <TextField fx:id="tfDurasi" promptText="1 - 24" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                              <Label fx:id="lblKhusus" text="Nama Backdrop:" GridPane.rowIndex="3" />
+                              <TextField fx:id="tfKhusus" promptText="Contoh: Vintage Wood" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label text="Tanggal Rilis:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                              <DatePicker fx:id="dpTanggalRilis" maxWidth="1.7976931348623157E308" promptText="Pilih tanggal..." GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                              <Label text="Catatan Paket:" GridPane.rowIndex="4" />
+                              <TextArea fx:id="taCatatan" prefRowCount="2" promptText="Catatan tambahan opsional..." wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="4" />
+                              <VBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="3" GridPane.rowIndex="4">
+                                 <children>
+                                    <CheckBox fx:id="chkTersedia" mnemonicParsing="false" selected="true" text="Paket Aktif / Tersedia" />
+                                    <Button maxWidth="1.7976931348623157E308" onAction="#handleTambahLayanan" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Tambah Layanan" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+                        <Separator />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Cari Paket:" />
+                              <TextField fx:id="tfCari" onKeyReleased="#handleLiveSearch" promptText="Ketik nama paket untuk filter..." HBox.hgrow="ALWAYS" />
+                              <Button onAction="#handleLihatDetailTerpilih" text="Detail Paket" />
+                              <Button onAction="#handleHapusLayanan" style="-fx-background-color: #dc2626; -fx-text-fill: white;" text="Hapus Terpilih" />
+                           </children>
+                        </HBox>
+                        <ListView fx:id="lvDaftarLayanan" onMouseClicked="#handleKlikListLayanan" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+          <Tab text="Pelanggan &amp; Transaksi Reservasi">
+               <content>
+                  <VBox spacing="12.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;" text="Registrasi Pelanggan Baru" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                          <columnConstraints>
+                            <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                            <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="ID Pelanggan:" />
+                              <TextField fx:id="tfIdPelanggan" promptText="Format: PLG004" GridPane.columnIndex="1" />
+                              <Label text="Nama Lengkap:" GridPane.columnIndex="2" />
+                              <TextField fx:id="tfNamaPelanggan" promptText="Nama pelanggan..." GridPane.columnIndex="3" />
+                              <Label text="Email Aktif:" GridPane.rowIndex="1" />
+                              <TextField fx:id="tfEmailPelanggan" promptText="contoh@email.com" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Button maxWidth="1.7976931348623157E308" onAction="#handleTambahPelanggan" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Simpan Pelanggan" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                        <Separator />
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;" text="Proses Transaksi &amp; Reservasi Sesi Foto" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                          <columnConstraints>
+                            <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                            <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="30.0" />
+                            <RowConstraints minHeight="30.0" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Pilih Pelanggan:" />
+                              <ComboBox fx:id="cbPilihPelanggan" maxWidth="1.7976931348623157E308" promptText="Pilih pelanggan..." GridPane.columnIndex="1" />
+                              <Label text="Pilih Paket:" GridPane.columnIndex="2" />
+                              <ComboBox fx:id="cbPilihLayanan" maxWidth="1.7976931348623157E308" promptText="Pilih paket layanan..." GridPane.columnIndex="3" />
+                              <Label text="Tanggal Booking:" GridPane.rowIndex="1" />
+                              <DatePicker fx:id="dpTanggalBooking" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Button maxWidth="1.7976931348623157E308" onAction="#handleProsesTransaksi" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" text="Proses &amp; Cetak Struk" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
+                        <Separator />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="Daftar Pelanggan Terdaftar:" />
+                        <ListView fx:id="lvDaftarPelanggan" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+         </padding>
+         <children>
+            <Label fx:id="lblStatusBar" style="-fx-font-size: 12px; -fx-text-fill: #334155;" text="Siap digunakan." />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
