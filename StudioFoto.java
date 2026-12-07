@@ -137,6 +137,50 @@ public class StudioFoto {
         return sb.toString();
     }
     
+    public void setNamaStudio(String namaStudio) {
+        this.namaStudio = namaStudio;}
+    public boolean isIdPelangganTerdaftar(String id) {
+        return dataPelanggan.containsKey(id);
+    }
+    public ArrayList<LayananFoto> getDaftarLayanan() {
+        return this.daftarLayanan;}
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(this.dataPelanggan.values());
+    }
+    public void hapusLayanan(int index) {
+        if (index < 0 || index >= daftarLayanan.size()) {
+            throw new IndexOutOfBoundsException("Indeks layanan tidak valid.");
+        }
+        daftarLayanan.remove(index);
+        LayananFoto.setTotalLayananBerhasilDibuat(daftarLayanan.size());
+    }
+
+    public LayananFoto cariLayananObjek(String nama) throws LayananTidakDitemukanException {
+        for (LayananFoto l : daftarLayanan) {
+            if (l.getNamaPaket().equalsIgnoreCase(nama.trim())) {
+                return l;
+            }
+        }
+        throw new LayananTidakDitemukanException(
+                "Layanan dengan nama '" + nama + "' tidak terdaftar di sistem.");
+    }
+
+    public String bacaLogTransaksiTeks() {
+        File fileLog = new File("log_transaksi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada catatan transaksi pada log_transaksi.txt.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membaca file log: " + e.getMessage();
+        }
+        return sb.toString();
+    }
+    
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_studio.dat");

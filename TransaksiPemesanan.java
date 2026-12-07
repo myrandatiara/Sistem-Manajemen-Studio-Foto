@@ -1,24 +1,38 @@
 package com.mycompany.sistemmanajemenstudiofoto;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class TransaksiPemesanan {
-    public static void prosesPinjam(Pelanggan pemesan, LayananFoto item) {
-        System.out.println("\n===== STRUK TRANSAKSI PEMESANAN =====");
-        System.out.println("Pelanggan : " + pemesan.getNama() + " (" + pemesan.getIdPelanggan() + ")");
-        System.out.println("Item Paket: " + item.getNamaPaket());
-        System.out.println("Status    : Berhasil dicatat di sistem.");
-        
+public static void prosesPinjam(Pelanggan pemesan, LayananFoto item) {
+        prosesPinjamGUI(pemesan, item, LocalDate.now());
+    }
+
+    public static String prosesPinjamGUI(Pelanggan pemesan, LayananFoto item, LocalDate tanggalPesan) {
+        StringBuilder struk = new StringBuilder();
+        struk.append("Pelanggan : ").append(pemesan.getNama()).append(" (").append(pemesan.getIdPelanggan()).append(")\n");
+        struk.append("Paket     : ").append(item.getNamaPaket()).append("\n");
+        struk.append("Tanggal   : ").append(tanggalPesan).append("\n");
+        struk.append("Harga     : Rp ").append(String.format("%.0f", item.getHarga())).append("\n");
+        struk.append("Status    : Berhasil dicatat di sistem.\n");
+
         item.hitungBiayaLayanan();
         if (item instanceof DapatDireservasi) {
-            ((DapatDireservasi) item).prosesReservasi("8 November 2026");
+            ((DapatDireservasi) item).prosesReservasi(tanggalPesan.toString());
+            struk.append("Catatan   : Jadwal & slot reservasi telah dikunci.");
+        } else {
+            struk.append("Catatan   : Layanan dokumentasi siap dijadwalkan.");
         }
-        System.out.println("=====================================");
+
         try (FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true)) {
-            String log = "Pelanggan: " + pemesan.getNama() + " (" + pemesan.getIdPelanggan() + ") | Paket: " + item.getNamaPaket() + " | Harga: Rp " + item.getHarga() + "\n";
+            String log = "[" + tanggalPesan + "] Pelanggan: " + pemesan.getNama()
+                    + " (" + pemesan.getIdPelanggan() + ") | Paket: " + item.getNamaPaket()
+                    + " | Harga: Rp " + String.format("%.0f", item.getHarga()) + "\n";
             pipaTulis.write(log);
         } catch (IOException e) {
-            System.out.println("Peringatan: Gagal menulis log transaksi ke file. " + e.getMessage());
+            struk.append("\n[Peringatan Log] Gagal menulis log_transaksi.txt: ").append(e.getMessage());
         }
+
+        return struk.toString();
     }
 }
